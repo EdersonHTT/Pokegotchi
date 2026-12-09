@@ -1,0 +1,61 @@
+import React from 'react'
+import { Image, StyleSheet, View } from 'react-native'
+import { PokemonData } from '../apis/api'
+
+interface IPokemonProps {
+  pokemon: PokemonData
+}
+
+const Game = ({ pokemon }: IPokemonProps) => {
+  const imageUrl = pokemon.images.artwork ?? pokemon.images.sprite ?? pokemon.images.gif;
+
+  return (
+    <View style={styles.container}>
+      <View style={styles.screenFrame}>
+        <View style={styles.display}>
+          {imageUrl ? (
+            <Image
+              source={{ uri: imageUrl }}
+              style={styles.pokemonImage}
+              resizeMode="contain"
+              accessibilityLabel={pokemon.name}
+            />
+          ) : null}
+        </View>
+      </View>
+    </View>
+  )
+}
+
+export default Game
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    width: '100%',
+    alignItems: 'center',
+    paddingTop: 24,
+  },
+  screenFrame: {
+    width: '92%',
+    maxWidth: 420,
+    aspectRatio: 1.25,
+    padding: 14,
+    borderRadius: 18,
+    backgroundColor: '#282A30',
+  },
+  display: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'hidden',
+    borderWidth: 4,
+    borderColor: '#8e9681',
+    borderRadius: 5,
+    backgroundColor: '#589f3c',
+  },
+  pokemonImage: {
+    width: '60%',
+    height: '60%',
+  },
+})
