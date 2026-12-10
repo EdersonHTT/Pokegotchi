@@ -3,6 +3,8 @@ import { Image, StyleSheet, View } from 'react-native'
 import { PokemonData } from '../apis/api'
 
 import img from '../../assets/background.png';
+import { Button, Card } from 'react-native-paper';
+import { Ionicons } from '@expo/vector-icons';
 
 interface IPokemonProps {
   pokemon: PokemonData
@@ -30,7 +32,16 @@ const Game = ({ pokemon }: IPokemonProps) => {
 
       </View>
       <View style={styles.buttons}>
-
+        <Button
+          mode="contained"
+          style={styles.btn}
+          onPress={() => {}}
+        >
+          <Ionicons name='home' 
+            color={"white"}
+            size={16}
+          /> 
+        </Button>
       </View>
     </View>
   )
@@ -73,12 +84,18 @@ const styles = StyleSheet.create({
     height: '60%',
   },
   buttons: {
-    width: '92%',
-    maxWidth: 80,
+    width: '100%',
+    justifyContent: 'space-between'
+     
   },
   status: {
-    width: '92%',
-    height: "max-content",
-    backgroundColor: '#282A30',
+    width: '100%',
+    flexGrow: 1,
+  },
+  btn: {
+    backgroundColor: "black",
+    color: 'white',
+    padding: 0,
+
   }
 })

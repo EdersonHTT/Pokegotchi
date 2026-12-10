@@ -5,6 +5,7 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { getPokemon, PokemonData } from './src/apis/api';
 import Start from './src/pages/Start';
 import Game from './src/pages/Game';
+import { PaperProvider } from 'react-native-paper';
 
 export default function App() {
   const [ pokemon, setPokemo ] = useState<PokemonData | null>(null)
@@ -14,15 +15,18 @@ export default function App() {
   // }, [pokemon])
   
   return (
-    <SafeAreaProvider>
-      <SafeAreaView style={styles.container}>
-        {
-          pokemon != null?
-          <Game pokemon={pokemon}/> :
-          <Start define={setPokemo} />
-        }
-      </SafeAreaView>
-    </SafeAreaProvider>
+    <PaperProvider>
+      <SafeAreaProvider>
+        <SafeAreaView style={styles.container}>
+          {
+            pokemon != null?
+            <Game pokemon={pokemon}/> :
+            <Start define={setPokemo} />
+          }
+        </SafeAreaView>
+      </SafeAreaProvider>
+    </PaperProvider>
+    
   );
 }
 
