@@ -2,6 +2,8 @@ import React from 'react'
 import { Image, StyleSheet, View } from 'react-native'
 import { PokemonData } from '../apis/api'
 
+import img from '../../assets/background.png';
+
 interface IPokemonProps {
   pokemon: PokemonData
 }
@@ -13,6 +15,7 @@ const Game = ({ pokemon }: IPokemonProps) => {
     <View style={styles.container}>
       <View style={styles.screenFrame}>
         <View style={styles.display}>
+          <Image source={img} style={styles.background} />
           {imageUrl ? (
             <Image
               source={{ uri: imageUrl }}
@@ -22,6 +25,12 @@ const Game = ({ pokemon }: IPokemonProps) => {
             />
           ) : null}
         </View>
+      </View>
+      <View style={styles.status}>
+
+      </View>
+      <View style={styles.buttons}>
+
       </View>
     </View>
   )
@@ -54,8 +63,22 @@ const styles = StyleSheet.create({
     borderRadius: 5,
     backgroundColor: '#589f3c',
   },
+  background: {
+    position: 'absolute',
+    width: '100%',
+    height: '100%',
+  },
   pokemonImage: {
     width: '60%',
     height: '60%',
   },
+  buttons: {
+    width: '92%',
+    maxWidth: 80,
+  },
+  status: {
+    width: '92%',
+    height: "max-content",
+    backgroundColor: '#282A30',
+  }
 })
