@@ -1,9 +1,8 @@
 import React from 'react'
-import { Image, StyleSheet, View } from 'react-native'
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native'
 import { PokemonData } from '../apis/api'
 
 import img from '../../assets/background.png';
-import { Button } from 'react-native-paper';
 import { Ionicons } from '@expo/vector-icons';
 
 interface IPokemonProps {
@@ -22,6 +21,7 @@ const Game = ({ pokemon }: IPokemonProps) => {
     <View style={styles.container}>
       <View style={styles.screenFrame}>
         <View style={styles.display}>
+        <Text style={styles.pokemonName}>{pokemon.name}</Text>
           <Image source={img} style={styles.background} />
           {imageUrl ? (
             <Image
@@ -32,6 +32,9 @@ const Game = ({ pokemon }: IPokemonProps) => {
             />
           ) : null}
         </View>
+      </View>
+      <View style={styles.infoPokemon}>
+        <Text style={styles.pokemonType}>{pokemon.types?.join(', ')}</Text>
       </View>
       <View style={styles.status}>
           <View style={styles.statusBar}><View style={{...statusBarStyle, backgroundColor: "#D4A373" }}>
@@ -68,56 +71,46 @@ const Game = ({ pokemon }: IPokemonProps) => {
           </View>
       </View>
       <View style={styles.buttons}>
-        <Button
-          mode="contained"
-          compact
-          buttonColor="#C58A50"
-          style={[styles.btn, styles.sideBtn, styles.outerBtn]}
-          contentStyle={styles.sideBtnContent}
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Alimentar Pokémon"
+          style={[styles.btn, styles.sideBtn, styles.outerBtn, { backgroundColor: '#C58A50' }]}
           onPress={() => {}}
         >
-          <Ionicons name='fast-food-outline' color={"white"} size={28} />
-        </Button>
-        <Button
-          mode="contained"
-          compact
-          buttonColor="#C58A50"
-          style={[styles.btn, styles.sideBtn, styles.innerBtn]} 
-          contentStyle={styles.sideBtnContent}
+          <Ionicons name="fast-food-outline" color="white" size={28} />
+        </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Aumentar felicidade"
+          style={[styles.btn, styles.sideBtn, styles.innerBtn, { backgroundColor: '#dbbc22' }]}
           onPress={() => {}}
         >
-          <Ionicons name='happy-outline' color={"white"} size={28} />
-        </Button>
-        <Button
-          mode="contained"
-          compact
-          buttonColor="#C58A50"
-          style={[styles.btn, styles.centerBtn]}
-          contentStyle={styles.centerBtnContent}
+          <Ionicons name="happy-outline" color="white" size={28} />
+        </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Treinar Pokémon"
+          style={[styles.btn, styles.centerBtn, { backgroundColor: '#c55850' }]}
           onPress={() => {}}
         >
-          <Ionicons name='barbell-outline' color={"white"} size={34} />
-        </Button>
-        <Button
-          mode="contained"
-          compact
-          buttonColor="#C58A50"
-          style={[styles.btn, styles.sideBtn, styles.outerBtn]}
-          contentStyle={styles.sideBtnContent}
+          <Ionicons name="barbell-outline" color="white" size={38} />
+        </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Aumentar energia"
+          style={[styles.btn, styles.sideBtn, styles.innerBtn, { backgroundColor: '#559bd4' }]}
           onPress={() => {}}
         >
-          <Ionicons name='flash-outline' color={"white"} size={28} />
-        </Button>
-        <Button
-          mode="contained"
-          compact
-          buttonColor="#C58A50"
-          style={[styles.btn, styles.sideBtn, styles.outerBtn]}
-          contentStyle={styles.sideBtnContent}
+          <Ionicons name="flash-outline" color="white" size={28} />
+        </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Dar água ao Pokémon"
+          style={[styles.btn, styles.sideBtn, styles.outerBtn, { backgroundColor: '#5ab790' }]}
           onPress={() => {}}
         >
-          <Ionicons name='water-outline' color={"white"} size={28} />
-        </Button>
+          <Ionicons name="water-outline" color="white" size={28} />
+        </Pressable>
       </View>
     </View>
   )
@@ -159,11 +152,27 @@ const styles = StyleSheet.create({
     width: '60%',
     height: '60%',
   },
+  infoPokemon: {
+    width: '100%',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 10,
+    gap: 4,
+  },
+  pokemonName: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#282A30',
+  },
+  pokemonType: {
+    fontSize: 16,
+    color: '#282A30',
+  },
   buttons: {
     width: '100%',
     height: 96,
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'space-evenly',
     flexDirection: 'row',
     paddingHorizontal: 12,
     gap: 6,
@@ -195,7 +204,6 @@ const styles = StyleSheet.create({
     padding: 0,
     margin: 0,
     elevation: 5,
-    overflow: 'visible',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -205,30 +213,9 @@ const styles = StyleSheet.create({
     height: 58,
   },
 
-  sideBtnContent: {
-    width: 58,
-    height: 58,
-    padding: 0,
-    margin: 0,
-  },
-
   centerBtn: {
     width: 72,
     height: 72,
-  },
-
-  centerBtnContent: {
-    width: 72,
-    height: 72,
-    padding: 0,
-    margin: 0,
-  },
-
-  iconContainer: {
-    width: '100%',
-    height: '100%',
-    alignItems: 'center',
-    justifyContent: 'center',
   },
 
   outerBtn: {
