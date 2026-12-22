@@ -8,7 +8,7 @@ import Game from './src/pages/Game';
 import { PaperProvider } from 'react-native-paper';
 
 export default function App() {
-  const [ pokemon, setPokemo ] = useState<PokemonData | null>(null)
+  const [ pokemon, setPokemon ] = useState<PokemonData | null>(null)
 
   // useEffect(() => {
   //   if()
@@ -21,7 +21,7 @@ export default function App() {
           {
             pokemon != null?
             <Game pokemon={pokemon}/> :
-            <Start define={setPokemo} />
+            <Start define={setPokemon} />
           }
         </SafeAreaView>
       </SafeAreaProvider>
