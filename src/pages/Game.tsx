@@ -16,31 +16,45 @@ const Game = ({ pokemon }: IPokemonProps) => {
   const xpPercent = pokemon.xpMax > 0 ? Math.min(100, Math.max(0, (pokemon.xp / pokemon.xpMax) * 100)) : 0;
   const pokemonName = pokemon.name.slice(0,1).toLocaleUpperCase() + pokemon.name.slice(1, pokemon.name.length);
 
+  const [ xp, setXp ] = useState<number>(pokemon.xp);
+  const [ xpMax, setXpMax ] = useState<number>(pokemon.xpMax);
+  const [ lvl, setLvl ] = useState<number>(pokemon.lvl);
+  const [ lvlMax, setLvlMax ] = useState<number>(pokemon.lvlMinEvo);
+
   const [ satiety, setSatienty ] = useState<number>(pokemon.satiety);
   const [ happiness, setHappiness ] = useState<number>(pokemon.satiety);
   const [ energy, setEnergy ] = useState<number>(pokemon.satiety);
   const [ hygiene, setHygiene] = useState<number>(pokemon.satiety);
 
   const lowSatiety = satiety <= 50;
+  const lowHygiene = hygiene <= 50;
 
   useEffect(() => {
     const intervalSatiety = setInterval(() => {
-      setSatienty(previous => Math.max(0, previous - 2));
+      setSatienty(previous => Math.max(0, previous - 0.3));
+    }, 1000);
+
+    const intervalHygiene = setInterval(() => {
+      setHygiene(previous => Math.max(0, previous - 0.2));
     }, 1000);
 
     return () => clearInterval(intervalSatiety);
   }, []);
 
   useEffect(() => {
-    if (!lowSatiety) return;
+    if (!lowSatiety && !lowHygiene) return;
     
     
     const intervalHappiness = setInterval(() => {
-      setHappiness(previous => Math.max(0, previous - 2));
+      setHappiness(previous => Math.max(0, previous - 0.5));
+    }, 1000);
+
+    const intervalEnergy = setInterval(() => {
+      setEnergy(previous => Math.max(0, previous - 0.5));
     }, 1000);
 
     return () => clearInterval(intervalHappiness);
-  }, [lowSatiety]);
+  }, [lowSatiety, lowHygiene]);
   
   return (
     <View style={styles.container}>
@@ -105,16 +119,24 @@ const Game = ({ pokemon }: IPokemonProps) => {
               style={{position: 'absolute', left: 5}}
             /> 
           </View>
-          <View style={styles.statusBar}><View style={{ backgroundColor: "#7FA8C9" }}>
-            </View>
+          <View style={styles.statusBar}>
+            <View style={{ 
+              backgroundColor: "#7FA8C9",
+              height: '100%', 
+              width: (energy > 0 ? Math.min(100, Math.max(0, (energy / 100) * 100)) : 0)+ '%'
+            }}/>
             <Ionicons name='flash-outline' 
               color={"white"}
               size={30}
               style={{position: 'absolute', left: 5}}
             /> 
           </View>
-          <View style={styles.statusBar}><View style={{ backgroundColor: "#83B5A0" }}>
-            </View>
+          <View style={styles.statusBar}>
+            <View style={{ 
+              backgroundColor: "#83B5A0",
+              height: '100%', 
+              width: (hygiene > 0 ? Math.min(100, Math.max(0, (hygiene / 100) * 100)) : 0)+ '%'
+            }}/>
             <Ionicons name='water-outline' 
               color={"white"}
               size={30}
